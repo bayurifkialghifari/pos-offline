@@ -65,7 +65,7 @@ async function closeSession() {
 }
 
 function diffLabel(d: number | null): string {
-  if (d == null) return "—"
+  if (d == null) return "Belum dihitung"
   if (d === 0) return "Pas"
   return d > 0 ? `Lebih ${formatRupiah(d)}` : `Kurang ${formatRupiah(-d)}`
 }
@@ -73,52 +73,53 @@ function diffLabel(d: number | null): string {
 
 <template>
   <div>
-    <AppHeader title="Buka/Tutup Kasir" back />
+    <AppHeader title="Sesi kasir" back />
 
     <div class="space-y-5 p-4">
       <template v-if="isOpen && current && summary">
-        <Card class="border-success/30 bg-success/5">
+        <Card>
           <CardContent class="space-y-4 p-4">
-            <div class="flex items-center gap-3">
-              <div
-                class="flex size-11 items-center justify-center rounded-xl bg-success/15 text-success"
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-sm font-semibold">Sesi kasir</h2>
+              <span
+                class="inline-flex items-center gap-2 rounded-full bg-success/10 px-3 py-1 text-xs font-medium text-success"
               >
-                <DoorOpen class="size-5" />
-              </div>
-              <div class="flex-1">
-                <p class="text-sm font-semibold">Kasir Terbuka</p>
-                <p class="text-xs text-muted-foreground">
-                  Dibuka {{ formatDateTime(current.opened_at) }}
-                </p>
-              </div>
-              <Badge class="bg-success">Aktif</Badge>
+                <span
+                  aria-hidden="true"
+                  class="size-2 rounded-full bg-success"
+                ></span>
+                Sedang buka
+              </span>
             </div>
+            <p class="text-xs text-muted-foreground">
+              Dibuka {{ formatDateTime(current.opened_at) }}
+            </p>
 
             <div class="grid grid-cols-2 gap-3">
-              <div class="rounded-xl bg-background p-3">
+              <div class="rounded-xl bg-muted/50 p-3">
                 <p class="text-xs text-muted-foreground">Modal awal</p>
-                <p class="mt-0.5 text-sm font-bold">
+                <p class="mt-0.5 text-sm font-semibold tabular-nums">
                   {{ formatRupiah(summary.openingCash) }}
                 </p>
               </div>
-              <div class="rounded-xl bg-background p-3">
+              <div class="rounded-xl bg-muted/50 p-3">
                 <p class="text-xs text-muted-foreground">Penjualan tunai</p>
-                <p class="mt-0.5 text-sm font-bold">
+                <p class="mt-0.5 text-sm font-semibold tabular-nums">
                   {{ formatRupiah(summary.cashSales) }}
                 </p>
               </div>
-              <div class="rounded-xl bg-background p-3">
+              <div class="rounded-xl bg-muted/50 p-3">
                 <p class="text-xs text-muted-foreground">Transaksi</p>
-                <p class="mt-0.5 text-sm font-bold">
+                <p class="mt-0.5 text-sm font-semibold tabular-nums">
                   {{ summary.salesCount }}
-                  <span class="text-xs font-normal text-muted-foreground">
+                  <span class="font-normal text-muted-foreground">
                     · {{ formatRupiah(summary.salesTotal) }}
                   </span>
                 </p>
               </div>
-              <div class="rounded-xl bg-success/10 p-3">
-                <p class="text-xs text-success">Perkiraan di laci</p>
-                <p class="mt-0.5 text-sm font-bold text-success">
+              <div class="rounded-xl bg-muted/50 p-3">
+                <p class="text-xs text-muted-foreground">Perkiraan di laci</p>
+                <p class="mt-0.5 text-sm font-semibold tabular-nums">
                   {{ formatRupiah(summary.expectedCash) }}
                 </p>
               </div>
@@ -129,7 +130,7 @@ function diffLabel(d: number | null): string {
               variant="destructive"
               @click="startClose"
             >
-              <DoorClosed class="size-4" /> Tutup Kasir
+              <DoorClosed class="size-4" /> Tutup kasir
             </Button>
           </CardContent>
         </Card>
@@ -138,18 +139,11 @@ function diffLabel(d: number | null): string {
       <template v-else>
         <Card>
           <CardContent class="space-y-4 p-4">
-            <div class="flex items-center gap-3">
-              <div
-                class="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-foreground"
-              >
-                <DoorOpen class="size-5" />
-              </div>
-              <div class="flex-1">
-                <p class="text-sm font-semibold">Buka Kasir</p>
-                <p class="text-xs text-muted-foreground">
-                  Mulai sesi dengan mencatat modal awal di laci.
-                </p>
-              </div>
+            <div class="space-y-1">
+              <h2 class="text-sm font-semibold">Buka kasir</h2>
+              <p class="text-xs text-muted-foreground">
+                Mulai sesi dengan mencatat modal awal di laci.
+              </p>
             </div>
 
             <div class="space-y-1.5">
@@ -175,18 +169,19 @@ function diffLabel(d: number | null): string {
               @click="openSession"
             >
               <DoorOpen class="size-4" />
-              {{ opening ? "Membuka…" : "Buka Kasir" }}
+              {{ opening ? "Membuka…" : "Buka kasir" }}
             </Button>
           </CardContent>
         </Card>
       </template>
 
       <section class="space-y-2">
-        <p
-          class="flex items-center gap-1.5 px-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground"
-        >
-          <History class="size-3.5" /> Riwayat Sesi
-        </p>
+        <h2 class="flex items-center gap-2 px-1 text-sm font-semibold">
+          <History
+            aria-hidden="true"
+            class="size-4 text-muted-foreground"
+          />Riwayat sesi
+        </h2>
 
         <div
           v-if="recent.length"
@@ -195,21 +190,8 @@ function diffLabel(d: number | null): string {
           <div
             v-for="s in recent"
             :key="s.id"
-            class="flex items-center gap-3 p-3.5"
+            class="flex min-h-16 items-center gap-3 p-4"
           >
-            <div
-              class="flex size-10 shrink-0 items-center justify-center rounded-xl"
-              :class="
-                s.status === 'open'
-                  ? 'bg-success/10 text-success'
-                  : 'bg-muted text-muted-foreground'
-              "
-            >
-              <component
-                :is="s.status === 'open' ? DoorOpen : DoorClosed"
-                class="size-5"
-              />
-            </div>
             <div class="min-w-0 flex-1">
               <p class="truncate text-sm font-medium">
                 {{ formatDateTime(s.opened_at) }}
@@ -221,10 +203,10 @@ function diffLabel(d: number | null): string {
                 Modal {{ formatRupiah(s.opening_cash) }}
               </p>
             </div>
-            <div class="text-right">
+            <div class="shrink-0 text-right">
               <Badge v-if="s.status === 'open'" class="bg-success">Aktif</Badge>
               <template v-else>
-                <p class="text-sm font-semibold">
+                <p class="text-sm font-semibold tabular-nums">
                   {{ formatRupiah(s.counted_cash ?? 0) }}
                 </p>
                 <p
@@ -255,7 +237,7 @@ function diffLabel(d: number | null): string {
 
     <BottomSheet
       :open="showClose"
-      title="Tutup Kasir"
+      title="Tutup kasir"
       @update:open="showClose = $event"
     >
       <div v-if="summary" class="space-y-5 p-5">
@@ -323,7 +305,7 @@ function diffLabel(d: number | null): string {
           @click="closeSession"
         >
           <DoorClosed class="size-4" />
-          {{ closing ? "Menutup…" : "Tutup Sesi" }}
+          {{ closing ? "Menutup…" : "Tutup sesi" }}
         </Button>
       </div>
     </BottomSheet>
