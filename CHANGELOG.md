@@ -4,6 +4,8 @@ All notable changes are recorded here. Releases follow Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-11
+
 ### Changed
 
 - Recompose Home around today's numbers: one sales tile with transaction count and average, a neutral cash ledger, cashier status, compact trend and activity, then a six-item store index and a quiet backup row.
