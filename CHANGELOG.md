@@ -10,6 +10,14 @@ All notable changes are recorded here. Releases follow Semantic Versioning.
 - Replace the eight tinted store shortcut tiles with a two-column index using monochrome icons, hairline dividers and 48 px rows, moved below analytics; transactions and cashflow leave the index because bottom navigation links there.
 - Limit Home accents to the mint transaction action and the sky sales tile; keep green and red for cash direction and sale status only.
 - Make backup a single quiet row on Home and Settings instead of a full card with a primary button.
+- Flatten the transaction and cashflow summaries into neutral bands, replacing the charcoal gradients, per-row icon wells and row arrows with status dots and signed totals.
+- Render report totals as one sky sales tile beside a neutral cash ledger, and show the empty-chart note instead of an empty axis.
+- Quiet the cashier screen with a neutral session card, sentence-case status and actions, and history rows without icon wells.
+- Drop the duplicated store identity block from Settings and neutralize section icon colors.
+- Normalize navigation labels to Indonesian: Beranda, Arus kas, Sesi kasir and Setelan.
+- Remove em dashes from interface copy and retire the unused MetricCard component.
+- Make receipt reprint the primary action on transaction detail and label category row controls for screen readers.
+- Print the configured store name and Indonesian labels in the printer test receipt.
 
 ## [0.1.4] - 2026-10-28
 
