@@ -60,9 +60,6 @@ test("keeps profile persistence and readable narrow phone identity", async ({
   await page.getByRole("button", { name: "Simpan Profil" }).click()
   await page.reload()
   await expect(page.getByLabel("Nama Toko", { exact: true })).toHaveValue(name)
-  await expect(
-    page.getByRole("region", { name: "Identitas toko" }),
-  ).toContainText(name)
   expect(
     await page
       .getByRole("main")

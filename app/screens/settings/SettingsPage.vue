@@ -64,7 +64,7 @@ const SPLASH_BGS: Array<{ id: SplashBg; label: string; swatch: string }> = [
   {
     id: "brand",
     label: "Brand",
-    swatch: "bg-gradient-to-b from-hero to-hero/80",
+    swatch: "bg-hero",
   },
   {
     id: "light",
@@ -204,35 +204,6 @@ function lockNow() {
   <div>
     <AppHeader title="Setelan" />
     <div class="space-y-6 p-4 pb-8 md:space-y-5">
-      <section
-        aria-label="Identitas toko"
-        class="rounded-3xl bg-hero p-5 text-hero-foreground md:hidden"
-      >
-        <p
-          class="text-xs font-semibold tracking-widest text-hero-foreground/75"
-        >
-          TOKO
-        </p>
-        <span
-          class="mt-4 flex size-12 items-center justify-center overflow-hidden rounded-2xl bg-hero-foreground/10"
-          ><img
-            v-if="media.url(storeLogo)"
-            :src="media.url(storeLogo) ?? undefined"
-            alt=""
-            width="48"
-            height="48"
-            class="size-full object-contain p-1" /><Store
-            v-else
-            aria-hidden="true"
-            class="size-6"
-        /></span>
-        <h2 class="mt-5 break-words text-2xl font-semibold tracking-tight">
-          {{ storeName }}
-        </h2>
-        <p class="mt-2 break-words text-sm text-hero-foreground/75">
-          {{ storeOwner || "Profil toko" }}
-        </p>
-      </section>
       <SettingsSection
         id="store-profile-heading"
         title="Profil toko"
@@ -242,7 +213,7 @@ function lockNow() {
           <CardContent class="space-y-4 p-4">
             <div class="flex items-center gap-4">
               <div
-                class="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-primary/10 text-foreground"
+                class="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-muted text-muted-foreground"
               >
                 <img
                   v-if="media.url(storeLogo)"
@@ -381,7 +352,7 @@ function lockNow() {
                 <p class="text-sm font-medium">QRIS Dinamis</p>
                 <p class="text-xs text-muted-foreground">
                   Saat pembeli bayar pakai QRIS, nominal tagihan otomatis
-                  dimasukkan ke kode QR — pembeli scan langsung dengan jumlah
+                  dimasukkan ke kode QR. Pembeli scan langsung dengan jumlah
                   pas, tanpa ketik manual.
                 </p>
               </div>
@@ -408,7 +379,7 @@ function lockNow() {
           <CardContent class="divide-y divide-border p-0">
             <div class="flex items-center gap-3 p-4">
               <div
-                class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-info"
+                class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground"
               >
                 <Lock class="size-5" />
               </div>
@@ -431,7 +402,7 @@ function lockNow() {
               @click="openPinSheet('change')"
             >
               <div
-                class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-info"
+                class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground"
               >
                 <KeyRound class="size-5" />
               </div>
@@ -447,7 +418,7 @@ function lockNow() {
               @click="lockNow"
             >
               <div
-                class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-info"
+                class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground"
               >
                 <LockKeyhole class="size-5" />
               </div>
@@ -460,7 +431,7 @@ function lockNow() {
             </button>
             <div class="flex items-center gap-3 p-4">
               <div
-                class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-info"
+                class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground"
               >
                 <Moon class="size-5" />
               </div>

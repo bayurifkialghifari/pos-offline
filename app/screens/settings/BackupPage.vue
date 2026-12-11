@@ -97,7 +97,7 @@ function replace() {
       back
     />
     <div class="mx-auto max-w-3xl space-y-5 p-4 md:p-6">
-      <section class="rounded-[20px] bg-hero p-6 text-hero-foreground">
+      <section class="rounded-3xl bg-hero p-6 text-hero-foreground">
         <ShieldCheck class="size-8" />
         <h1 class="mt-4 text-2xl font-semibold">Data toko ada di tanganmu</h1>
         <p class="mt-3 text-sm leading-relaxed opacity-85">
@@ -107,7 +107,7 @@ function replace() {
         </p>
       </section>
       <div class="grid gap-4 sm:grid-cols-2">
-        <section class="rounded-[20px] border border-border bg-card p-5">
+        <section class="rounded-3xl border border-border bg-card p-5">
           <Download class="size-6" />
           <h2 class="mt-3 text-lg font-semibold">Simpan cadangan</h2>
           <p class="my-3 text-sm text-muted-foreground">
@@ -118,7 +118,7 @@ function replace() {
             >Ekspor semua data</Button
           >
         </section>
-        <section class="rounded-[20px] border border-border bg-card p-5">
+        <section class="rounded-3xl border border-border bg-card p-5">
           <Upload class="size-6" />
           <h2 class="mt-3 text-lg font-semibold">Pindah perangkat</h2>
           <p class="my-3 text-sm text-muted-foreground">

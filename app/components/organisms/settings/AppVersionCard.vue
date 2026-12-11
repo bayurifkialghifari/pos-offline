@@ -82,7 +82,7 @@ const statusLabels = {
       <div class="space-y-4 border-t border-border p-5">
         <div class="flex items-start gap-3">
           <span
-            class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-info"
+            class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground"
             ><RefreshCw aria-hidden="true" class="size-5"
           /></span>
           <div class="min-w-0">
