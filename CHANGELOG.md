@@ -4,6 +4,13 @@ All notable changes are recorded here. Releases follow Semantic Versioning.
 
 ## [Unreleased]
 
+### Changed
+
+- Recompose Home around today's numbers: one sales tile with transaction count and average, a neutral cash ledger, cashier status, compact trend and activity, then a six-item store index and a quiet backup row.
+- Replace the eight tinted store shortcut tiles with a two-column index using monochrome icons, hairline dividers and 48 px rows, moved below analytics; transactions and cashflow leave the index because bottom navigation links there.
+- Limit Home accents to the mint transaction action and the sky sales tile; keep green and red for cash direction and sale status only.
+- Make backup a single quiet row on Home and Settings instead of a full card with a primary button.
+
 ## [0.1.4] - 2026-10-28
 
 ### Changed

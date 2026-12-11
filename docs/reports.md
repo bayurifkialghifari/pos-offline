@@ -4,7 +4,7 @@
 
 Real daily dashboard sales/cashflow/session/activity. Reports align sales/count/average/income/expense/net with selected period. Accessible date-selectable SVG trends aggregate long periods and query every matching record.
 
-Phone Home starts with a charcoal store hero and mint transaction action, followed by store-management shortcuts above the daily summary. A blue sales tile spans two rows beside transaction count and average, followed by incoming/outgoing cash and a full-width net row. Below 360 pixels the summary stacks to keep amounts readable. Analytics follow the summary, with backup last. Products and Product units remain adjacent. At 768 pixels and above, retain the management-first order, combined sales/count/average tile, sidebar and existing analytics grids. The final backup section has a heading, icon, explanation and explicit button. Empty states display real zero totals and links to start selling.
+Phone Home starts with a charcoal store hero and a single mint transaction action, followed by the daily summary: one sky sales tile with total, transaction count and average, then a neutral cash ledger row for income, outgoing cash and net. The cashier session card, sales trend and recent activity follow. Store management moves below them as a two-column index of six destinations (products, product units, cashier session, printer, backup, settings); transactions and cashflow stay out of it because the bottom navigation already links there. Backup stays last as a quiet row instead of a full card. At 768 pixels and above the hero flattens into the page header and the analytics grid keeps the trend beside session and activity. Empty states display real zero totals and links to start selling.
 
 ## Implementation
 

@@ -10,20 +10,13 @@ import { useCashierStore } from "@/stores/cashier"
 import { useMediaStore } from "@/stores/media"
 import { useReportsStore } from "@/stores/reports"
 import { useSettingsStore } from "@/stores/settings"
-import { useMediaQuery } from "@vueuse/core"
-import {
-  ArrowUpRight,
-  ChartNoAxesCombined,
-  ShoppingCart,
-  Store,
-} from "lucide-vue-next"
+import { ShoppingCart, Store } from "lucide-vue-next"
 import { onMounted, ref } from "vue"
 import { RouterLink } from "vue-router"
 const settings = useSettingsStore()
 const reports = useReportsStore()
 const cashier = useCashierStore()
 const media = useMediaStore()
-const isTablet = useMediaQuery("(min-width: 768px)")
 const error = ref("")
 const today = formatDate(Date.now())
 onMounted(async () => {
@@ -78,10 +71,9 @@ onMounted(async () => {
         to="/pos"
         class="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-highlight px-5 font-semibold text-highlight-foreground transition-colors hover:bg-highlight/90 md:w-auto md:bg-hero md:text-hero-foreground md:hover:bg-hero/90"
         ><ShoppingCart aria-hidden="true" class="size-5" />Mulai
-        transaksi<ArrowUpRight aria-hidden="true" class="size-4"
-      /></RouterLink>
+        transaksi</RouterLink
+      >
     </header>
-    <StoreShortcuts />
     <p
       v-if="error"
       role="alert"
@@ -95,27 +87,22 @@ onMounted(async () => {
       class="space-y-4"
     >
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2
-          id="daily-summary-heading"
-          class="flex items-center gap-2 text-base font-semibold"
-        >
-          <ChartNoAxesCombined
-            aria-hidden="true"
-            class="size-4 text-muted-foreground"
-          />Ringkasan hari ini
+        <h2 id="daily-summary-heading" class="text-base font-semibold">
+          Ringkasan hari ini
         </h2>
-        <p class="text-sm text-muted-foreground">{{ today }}</p>
+        <p class="text-sm text-muted-foreground">
+          <span v-if="reports.loading" role="status" class="mr-2">Memuat</span
+          >{{ today }}
+        </p>
       </div>
-      <DailyOverview :mobile="!isTablet" />
-      <div class="grid items-start gap-4 xl:grid-cols-12">
-        <SalesTrend class="xl:col-span-8" />
-        <div
-          class="grid min-w-0 gap-4 sm:grid-cols-2 xl:col-span-4 xl:grid-cols-1"
-        >
-          <CashierStatus /><RecentActivity />
-        </div>
+      <DailyOverview />
+      <div class="grid gap-4 xl:grid-cols-12">
+        <CashierStatus class="xl:col-span-4 xl:self-start" />
+        <SalesTrend class="xl:col-span-8 xl:self-start" />
+        <RecentActivity class="xl:col-span-12" />
       </div>
     </section>
+    <StoreShortcuts />
     <BackupCard />
   </div>
 </template>

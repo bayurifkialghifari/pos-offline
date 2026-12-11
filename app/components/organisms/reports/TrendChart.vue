@@ -80,6 +80,7 @@ function compact(value: number) {
           :y="200 - tick * 175"
           fill="var(--muted-foreground)"
           font-size="12"
+          class="hidden sm:inline"
         >
           {{ compact(maximum * tick) }}
         </text>
@@ -94,7 +95,13 @@ function compact(value: number) {
         stroke-linejoin="round"
         stroke-linecap="round"
       />
-      <text x="40" y="240" fill="var(--muted-foreground)" font-size="12">
+      <text
+        x="40"
+        y="240"
+        fill="var(--muted-foreground)"
+        font-size="12"
+        class="hidden sm:inline"
+      >
         {{ categories[0] }}
       </text>
       <text
@@ -103,6 +110,7 @@ function compact(value: number) {
         text-anchor="end"
         fill="var(--muted-foreground)"
         font-size="12"
+        class="hidden sm:inline"
       >
         {{ categories.at(-1) }}
       </text>

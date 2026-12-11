@@ -1,38 +1,27 @@
 <script setup lang="ts">
-import {
-  ArrowUpRight,
-  DatabaseBackup,
-  HardDriveDownload,
-} from "lucide-vue-next"
+import { DatabaseBackup } from "lucide-vue-next"
 import { RouterLink } from "vue-router"
 </script>
 <template>
   <section aria-labelledby="backup-heading" class="space-y-3">
     <h2 id="backup-heading" class="text-base font-semibold">Cadangkan data</h2>
-    <div class="rounded-3xl border border-border bg-card p-5 md:p-6">
-      <div class="flex items-start gap-4">
-        <div
-          class="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-accent text-info"
+    <RouterLink
+      to="/settings/backup"
+      class="flex min-h-16 items-center gap-3 rounded-2xl border border-border bg-card p-4 transition-colors hover:bg-accent md:p-5"
+    >
+      <DatabaseBackup
+        aria-hidden="true"
+        class="size-5 shrink-0 text-muted-foreground"
+      />
+      <span class="min-w-0 flex-1">
+        <span class="block text-sm font-medium"
+          >Siap dibawa ke perangkat baru</span
         >
-          <DatabaseBackup aria-hidden="true" class="size-6" />
-        </div>
-        <div class="min-w-0">
-          <h3 class="font-semibold">Data siap dibawa ke perangkat baru</h3>
-          <p
-            class="mt-1 max-w-xl text-sm leading-relaxed text-muted-foreground"
-          >
-            Simpan produk, satuan, foto, transaksi, dan arus kas dalam satu
-            file. Impor kembali saat pindah perangkat.
-          </p>
-        </div>
-      </div>
-      <RouterLink
-        to="/settings/backup"
-        class="mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/85 sm:w-fit"
-      >
-        <HardDriveDownload aria-hidden="true" class="size-4" /> Cadangkan data
-        <ArrowUpRight aria-hidden="true" class="size-4" />
-      </RouterLink>
-    </div>
+        <span class="mt-1 block text-sm leading-relaxed text-muted-foreground"
+          >Produk, satuan, foto, transaksi, dan arus kas dalam satu file.</span
+        >
+      </span>
+      <span class="shrink-0 text-sm font-medium">Buka</span>
+    </RouterLink>
   </section>
 </template>

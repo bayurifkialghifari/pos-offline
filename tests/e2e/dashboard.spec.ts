@@ -25,12 +25,20 @@ for (const theme of ["light", "dark"] as const) {
         "Satuan produk",
       ])
       const sections = main.locator("section")
-      await expect(sections.first()).toContainText("Kelola toko")
+      await expect(sections.first()).toContainText("Ringkasan hari ini")
       await expect(sections.last()).toContainText("Cadangkan data")
+      const headings = await main.evaluate((element) =>
+        Array.from(element.querySelectorAll("h2, h3")).map((node) =>
+          (node.textContent ?? "").trim(),
+        ),
+      )
+      expect(headings.indexOf("Kelola toko")).toBeGreaterThan(
+        headings.indexOf("Aktivitas terbaru"),
+      )
       const backup = sections
         .last()
-        .getByRole("link", { name: "Cadangkan data" })
-      await expect(backup.locator("svg")).toHaveCount(2)
+        .getByRole("link", { name: /Siap dibawa ke perangkat baru/ })
+      await expect(backup.locator("svg")).toHaveCount(1)
       await expect(
         main.getByRole("article", { name: "Penjualan hari ini" }),
       ).toContainText(/Rp\s*0/)
