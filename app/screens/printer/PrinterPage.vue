@@ -11,6 +11,7 @@ import type {
 import type { PrinterCapability } from "@/services/capabilities/registry"
 import { capabilities } from "@/services/capabilities/registry"
 import { usePrinterStore } from "@/stores/printer"
+import { useSettingsStore } from "@/stores/settings"
 import { Capacitor } from "@capacitor/core"
 import {
   Bluetooth,
@@ -28,6 +29,7 @@ import { onMounted, ref } from "vue"
 
 const isNative = Capacitor.isNativePlatform()
 const printer = usePrinterStore()
+const settings = useSettingsStore()
 const {
   connection,
   deviceName,
@@ -86,10 +88,15 @@ async function testPrint() {
   const w = paperWidth.value
   try {
     await cap.value.print({
-      title: "Test Print",
+      title: "Struk percobaan",
       lines: [
-        { text: "POS KACAW", align: "center", bold: true, size: "large" },
-        { text: "Struk Percobaan", align: "center" },
+        {
+          text: settings.storeName,
+          align: "center",
+          bold: true,
+          size: "large",
+        },
+        { text: "Struk percobaan", align: "center" },
         { text: "" },
         { text: formatDateTime(nowMs()), align: "center" },
         { text: "-".repeat(w), align: "center" },
@@ -149,7 +156,7 @@ async function testPrint() {
             <p class="text-xs text-muted-foreground">
               Layer software (encoder ESC/POS + pemilihan device) sudah siap.
               Plugin koneksi Bluetooth/USB akan diaktifkan pada update
-              berikutnya — setelah itu tombol pindai & cetak di sini langsung
+              berikutnya. Setelah itu tombol pindai & cetak di sini langsung
               berfungsi tanpa ubah alur.
             </p>
           </CardContent>
@@ -258,7 +265,7 @@ async function testPrint() {
         @click="testPrint"
       >
         <Loader2 v-if="printing" class="mr-1.5 size-4 animate-spin" />
-        Test Print Struk
+        Tes cetak struk
       </Button>
       <p v-if="message" class="px-1 text-center text-xs text-muted-foreground">
         {{ message }}

@@ -104,7 +104,7 @@ function confirm() {
     <div class="space-y-5 p-5">
       <div class="rounded-2xl bg-primary/10 p-4 text-center">
         <p class="text-xs font-medium text-muted-foreground">Total Tagihan</p>
-        <p class="mt-1 text-3xl font-bold text-info">
+        <p class="mt-1 text-3xl font-bold tabular-nums">
           {{ formatRupiah(total) }}
         </p>
       </div>
@@ -173,7 +173,7 @@ function confirm() {
           >
         </div>
         <p v-if="qrisDynamicReady" class="text-xs text-muted-foreground">
-          Pembeli scan QR ini — nominal sudah terkunci
+          Pembeli scan QR ini. Nominal sudah terkunci
           <span class="font-semibold text-foreground">{{
             formatRupiah(total)
           }}</span

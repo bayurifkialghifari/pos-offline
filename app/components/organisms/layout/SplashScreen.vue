@@ -10,7 +10,7 @@ const media = useMediaStore()
 const { storeName, storeLogo, splashBg } = storeToRefs(settings)
 
 const BG: Record<string, string> = {
-  brand: "bg-gradient-to-b from-hero to-hero/90 text-hero-foreground",
+  brand: "bg-hero text-hero-foreground",
   light: "bg-background text-foreground",
   dark: "bg-slate-900 text-white",
 }
@@ -43,7 +43,7 @@ onMounted(() => {
     </div>
     <div class="text-center">
       <p class="text-xl font-bold">{{ storeName }}</p>
-      <p class="mt-1 text-xs opacity-70">Point of Sale</p>
+      <p class="mt-1 text-xs opacity-70">Kasir offline</p>
     </div>
     <div class="absolute bottom-16">
       <div

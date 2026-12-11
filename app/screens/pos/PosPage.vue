@@ -336,7 +336,7 @@ function newTransaction() {
 
 <template>
   <div class="flex h-full flex-col">
-    <AppHeader title="Point of Sale" :subtitle="headerSubtitle">
+    <AppHeader title="Kasir" :subtitle="headerSubtitle">
       <template #actions>
         <Button
           variant="outline"
@@ -415,7 +415,7 @@ function newTransaction() {
     >
       <DoorClosed class="size-3.5" />
       <span class="flex-1"
-        >Kasir belum dibuka — transaksi tidak terhitung ke sesi.</span
+        >Kasir belum dibuka. Transaksi tidak terhitung ke sesi.</span
       >
       <span class="font-semibold underline">Buka</span>
     </RouterLink>
@@ -472,7 +472,7 @@ function newTransaction() {
             <p class="line-clamp-2 text-xs font-medium leading-snug">
               {{ p.name }}
             </p>
-            <p class="mt-1 text-sm font-bold text-info">
+            <p class="mt-1 text-sm font-semibold tabular-nums">
               {{ formatRupiah(p.price) }} /
               {{ useUnitsStore().byId(p.unit_id).symbol }}
             </p>

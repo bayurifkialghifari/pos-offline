@@ -22,15 +22,15 @@ export interface NavItem {
 }
 
 export const navItems: NavItem[] = [
-  { to: "/", label: "Home", icon: Home, exact: true, primary: true },
+  { to: "/", label: "Beranda", icon: Home, exact: true, primary: true },
   { to: "/pos", label: "Kasir", icon: ShoppingCart, primary: true },
   { to: "/products", label: "Produk", icon: Package },
   { to: "/transactions", label: "Transaksi", icon: Receipt, primary: true },
-  { to: "/cashflow", label: "Cashflow", icon: Wallet, primary: true },
+  { to: "/cashflow", label: "Arus kas", icon: Wallet, primary: true },
   { to: "/reports", label: "Laporan", icon: BarChart3 },
-  { to: "/cashier", label: "Sesi Kasir", icon: CalendarClock },
+  { to: "/cashier", label: "Sesi kasir", icon: CalendarClock },
   { to: "/printer", label: "Printer", icon: Printer },
-  { to: "/settings", label: "Akun", icon: Settings, primary: true },
+  { to: "/settings", label: "Setelan", icon: Settings, primary: true },
 ]
 
 export const primaryNavItems = navItems.filter((i) => i.primary)

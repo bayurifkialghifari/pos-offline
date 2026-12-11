@@ -84,7 +84,7 @@ function discard(bill: Sale) {
                 Ditahan {{ formatDateTime(openedAt(bill)) }}
               </p>
             </div>
-            <p class="shrink-0 text-sm font-semibold text-info">
+            <p class="shrink-0 text-sm font-semibold tabular-nums">
               {{ formatRupiah(bill.total) }}
             </p>
           </div>

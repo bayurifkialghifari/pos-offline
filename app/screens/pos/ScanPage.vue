@@ -43,7 +43,7 @@ function handleCode(code: string) {
   }
   if (!p.active) {
     scanFeedback(false)
-    say(`${p.name} nonaktif — aktifkan dulu di menu Produk`, "warn")
+    say(`${p.name} nonaktif. Aktifkan dulu di menu Produk`, "warn")
     return
   }
 

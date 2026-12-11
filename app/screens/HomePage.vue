@@ -52,7 +52,7 @@ onMounted(async () => {
           <p
             class="text-xs font-medium text-hero-foreground/75 md:text-muted-foreground"
           >
-            Dashboard
+            Beranda
           </p>
           <h1
             class="mt-1 break-words text-2xl font-semibold tracking-tight md:text-3xl"
