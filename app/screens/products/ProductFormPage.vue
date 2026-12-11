@@ -287,7 +287,7 @@ async function remove() {
             Hapus foto
           </button>
           <p v-else class="text-xs text-muted-foreground">
-            JPG/PNG — otomatis dikecilkan.
+            JPG/PNG, otomatis dikecilkan.
           </p>
         </div>
       </div>
@@ -396,7 +396,7 @@ async function remove() {
           ✓ Barcode valid untuk {{ form.barcode_type }}
         </p>
         <p v-else-if="barcodeValid === false" class="text-xs text-destructive">
-          Tidak sesuai {{ form.barcode_type }} — butuh
+          Tidak sesuai {{ form.barcode_type }}. Butuh
           {{ barcodeTypeHint(form.barcode_type) }}. Tetap bisa disimpan, tapi
           barcode-nya <strong>gak bisa digambar sama sekali</strong>: sheet
           "Lihat barcode" bakal kosong dan tombol bagikan mati.
@@ -405,18 +405,18 @@ async function remove() {
         <button
           v-if="suggestedType"
           type="button"
-          class="text-xs font-medium text-info underline underline-offset-2"
+          class="text-xs font-medium text-foreground underline underline-offset-2"
           @click="useSuggestedType"
         >
-          Kode ini cocoknya {{ barcodeTypeLabel(suggestedType) }} — pakai itu?
+          Kode ini cocoknya {{ barcodeTypeLabel(suggestedType) }}. Pakai itu?
         </button>
         <p v-else class="text-xs text-muted-foreground">
           Kosongkan kalau produk ini gak punya barcode.
         </p>
 
         <p v-if="barcodeAutoCheckDigit" class="text-xs text-warning">
-          Tergambar sebagai <strong>{{ barcodeRendered }}</strong> — check digit
-          ditambah otomatis.
+          Tergambar sebagai <strong>{{ barcodeRendered }}</strong
+          >. Check digit ditambah otomatis.
         </p>
       </div>
 

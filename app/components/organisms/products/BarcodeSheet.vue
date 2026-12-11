@@ -87,7 +87,9 @@ async function share() {
     <div v-if="product" class="space-y-4 p-5">
       <div class="text-center">
         <p class="font-semibold">{{ product.name }}</p>
-        <p class="text-sm text-info">{{ formatRupiah(product.price) }}</p>
+        <p class="text-sm text-muted-foreground">
+          {{ formatRupiah(product.price) }}
+        </p>
       </div>
 
       <div
@@ -112,20 +114,20 @@ async function share() {
           v-else-if="status === 'invalid'"
           class="py-6 text-center text-sm text-neutral-500"
         >
-          "{{ product.barcode }}" tidak sesuai {{ product.barcode_type }} —
-          butuh {{ barcodeTypeHint(product.barcode_type) }}.
+          "{{ product.barcode }}" tidak sesuai {{ product.barcode_type }}. Butuh
+          {{ barcodeTypeHint(product.barcode_type) }}.
         </p>
       </div>
 
       <p class="text-center text-xs text-muted-foreground">
-        {{ product.barcode || "—" }} · {{ product.barcode_type }}
+        {{ product.barcode || "Belum ada" }} · {{ product.barcode_type }}
       </p>
 
       <p
         v-if="rendered && rendered !== product.barcode"
         class="text-center text-xs text-warning"
       >
-        Tergambar sebagai {{ rendered }} — check digit ditambah otomatis.
+        Tergambar sebagai {{ rendered }}. Check digit ditambah otomatis.
       </p>
 
       <Button class="w-full gap-2" :disabled="!valid || sharing" @click="share">

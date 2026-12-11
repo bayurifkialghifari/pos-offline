@@ -70,17 +70,32 @@ async function remove(id: string) {
         </div>
         <template v-if="editingId === c.id">
           <Input v-model="editName" class="flex-1" @keyup.enter="saveEdit" />
-          <Button size="icon" variant="ghost" @click="saveEdit">
-            <Check class="size-5 text-foreground" />
+          <Button
+            size="icon"
+            variant="ghost"
+            aria-label="Simpan nama kategori"
+            @click="saveEdit"
+          >
+            <Check aria-hidden="true" class="size-5 text-foreground" />
           </Button>
         </template>
         <template v-else>
           <span class="flex-1 text-sm font-medium">{{ c.name }}</span>
-          <Button size="icon" variant="ghost" @click="startEdit(c.id, c.name)">
-            <Pencil class="size-4 text-muted-foreground" />
+          <Button
+            size="icon"
+            variant="ghost"
+            aria-label="Ubah nama kategori"
+            @click="startEdit(c.id, c.name)"
+          >
+            <Pencil aria-hidden="true" class="size-4 text-muted-foreground" />
           </Button>
-          <Button size="icon" variant="ghost" @click="remove(c.id)">
-            <Trash2 class="size-4 text-destructive" />
+          <Button
+            size="icon"
+            variant="ghost"
+            aria-label="Hapus kategori"
+            @click="remove(c.id)"
+          >
+            <Trash2 aria-hidden="true" class="size-4 text-destructive" />
           </Button>
         </template>
       </div>

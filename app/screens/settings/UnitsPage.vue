@@ -49,7 +49,7 @@ async function toggle(id: string) {
       back
     />
     <div class="mx-auto max-w-3xl space-y-5 p-4 md:p-6">
-      <section class="rounded-[20px] border border-border bg-card p-5">
+      <section class="rounded-3xl border border-border bg-card p-5">
         <h1 class="text-lg font-semibold">Satuan tersedia</h1>
         <p class="mt-2 text-sm text-muted-foreground">
           Stok disimpan sebagai buah, gram, atau mililiter. Satuan nonaktif
@@ -87,7 +87,7 @@ async function toggle(id: string) {
         </div>
       </section>
       <form
-        class="space-y-4 rounded-[20px] border border-border bg-card p-5"
+        class="space-y-4 rounded-3xl border border-border bg-card p-5"
         @submit.prevent="create"
       >
         <h2 class="text-lg font-semibold">Tambah satuan</h2>

@@ -60,7 +60,7 @@ function setFilter(id: string | null) {
         <Button
           variant="outline"
           size="icon"
-          class="size-9"
+          class="size-11"
           title="Impor / ekspor produk"
           @click="ioOpen = true"
         >
@@ -99,12 +99,12 @@ function setFilter(id: string | null) {
         class="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1"
       >
         <button
-          class="shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition"
+          class="inline-flex min-h-9 shrink-0 items-center rounded-full border px-3.5 text-xs font-medium transition"
           :class="
             cn(
               !categoryFilter
                 ? 'border-primary bg-primary text-primary-foreground'
-                : 'border-border text-muted-foreground',
+                : 'border-border text-muted-foreground hover:bg-accent',
             )
           "
           @click="setFilter(null)"
@@ -114,12 +114,12 @@ function setFilter(id: string | null) {
         <button
           v-for="c in categories.items"
           :key="c.id"
-          class="shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition"
+          class="inline-flex min-h-9 shrink-0 items-center rounded-full border px-3.5 text-xs font-medium transition"
           :class="
             cn(
               categoryFilter === c.id
                 ? 'border-primary bg-primary text-primary-foreground'
-                : 'border-border text-muted-foreground',
+                : 'border-border text-muted-foreground hover:bg-accent',
             )
           "
           @click="setFilter(c.id)"
@@ -152,14 +152,14 @@ function setFilter(id: string | null) {
               class="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground"
             >
               <span>{{ categories.nameOf(p.category_id) }}</span>
-              <span v-if="p.track_stock" class="flex items-center gap-0.5">
+              <span v-if="p.track_stock" class="flex items-center gap-1">
                 <Boxes class="size-3" />
                 {{ formatQuantity(p.stock, units.byId(p.unit_id)) }}
               </span>
             </div>
           </div>
-          <div class="text-right">
-            <p class="text-sm font-bold text-info">
+          <div class="shrink-0 text-right">
+            <p class="text-sm font-semibold tabular-nums">
               {{ formatRupiah(p.price) }}
             </p>
             <Badge v-if="!p.active" variant="secondary" class="mt-0.5"
@@ -189,14 +189,14 @@ function setFilter(id: string | null) {
       description="Tambahkan produk pertama untuk mulai berjualan."
     >
       <Button class="gap-2" @click="router.push('/products/new')">
-        <Plus class="size-4" /> Tambah Produk
+        <Plus class="size-4" /> Tambah produk
       </Button>
     </EmptyState>
 
     <button
       v-if="filtered.length"
       type="button"
-      aria-label="Tambah Produk"
+      aria-label="Tambah produk"
       class="fixed bottom-20 right-5 z-30 md:bottom-6 flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition active:scale-95"
       @click="router.push('/products/new')"
     >

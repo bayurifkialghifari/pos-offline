@@ -63,7 +63,7 @@ async function remove(c: CashflowCategory) {
 
 <template>
   <div>
-    <AppHeader title="Kategori Cashflow" back />
+    <AppHeader title="Kategori arus kas" back />
 
     <div class="space-y-3 border-b border-border p-4">
       <div class="grid grid-cols-2 gap-2">
@@ -110,25 +110,13 @@ async function remove(c: CashflowCategory) {
 
     <template
       v-for="section in [
-        {
-          key: 'income',
-          label: 'Pemasukan',
-          rows: income,
-          icon: ArrowDownLeft,
-          tint: 'bg-success/10 text-success',
-        },
-        {
-          key: 'expense',
-          label: 'Pengeluaran',
-          rows: expense,
-          icon: ArrowUpRight,
-          tint: 'bg-destructive/10 text-destructive',
-        },
+        { key: 'income', label: 'Pemasukan', rows: income },
+        { key: 'expense', label: 'Pengeluaran', rows: expense },
       ]"
       :key="section.key"
     >
       <p
-        class="bg-muted/40 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+        class="bg-muted/40 px-4 py-1.5 text-xs font-medium text-muted-foreground"
       >
         {{ section.label }}
       </p>
@@ -136,33 +124,46 @@ async function remove(c: CashflowCategory) {
         <div
           v-for="c in section.rows"
           :key="c.id"
-          class="flex items-center gap-3 px-4 py-3"
+          class="flex min-h-14 items-center gap-3 px-4 py-2"
         >
-          <div
-            class="flex size-9 shrink-0 items-center justify-center rounded-lg"
-            :class="section.tint"
-          >
-            <component :is="section.icon" class="size-4" />
-          </div>
           <template v-if="editingId === c.id">
             <Input v-model="editName" class="flex-1" @keyup.enter="saveEdit" />
-            <Button size="icon" variant="ghost" @click="saveEdit">
-              <Check class="size-5 text-foreground" />
+            <Button
+              size="icon"
+              variant="ghost"
+              aria-label="Simpan nama kategori"
+              @click="saveEdit"
+            >
+              <Check aria-hidden="true" class="size-5 text-foreground" />
             </Button>
           </template>
           <template v-else>
             <span class="flex-1 text-sm font-medium">{{ c.name }}</span>
-            <Lock v-if="c.is_system" class="size-4 text-muted-foreground" />
+            <Lock
+              v-if="c.is_system"
+              aria-hidden="true"
+              class="size-4 text-muted-foreground"
+            />
+            <span v-if="c.is_system" class="sr-only">Kategori bawaan</span>
             <template v-else>
               <Button
                 size="icon"
                 variant="ghost"
+                aria-label="Ubah nama kategori"
                 @click="startEdit(c.id, c.name)"
               >
-                <Pencil class="size-4 text-muted-foreground" />
+                <Pencil
+                  aria-hidden="true"
+                  class="size-4 text-muted-foreground"
+                />
               </Button>
-              <Button size="icon" variant="ghost" @click="remove(c)">
-                <Trash2 class="size-4 text-destructive" />
+              <Button
+                size="icon"
+                variant="ghost"
+                aria-label="Hapus kategori"
+                @click="remove(c)"
+              >
+                <Trash2 aria-hidden="true" class="size-4 text-destructive" />
               </Button>
             </template>
           </template>

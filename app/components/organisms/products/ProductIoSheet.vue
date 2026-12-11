@@ -191,7 +191,7 @@ async function runImport() {
           <p class="text-xs text-muted-foreground">
             File .csv / .xlsx dengan kolom <b>nama</b>, kategori, sku, barcode,
             tipe_barcode, harga_jual, harga_modal, lacak_stok, stok, aktif.
-            <b>Baris yang barcode-nya sudah terdaftar akan dilewati</b> — produk
+            <b>Baris yang barcode-nya sudah terdaftar akan dilewati</b>. Produk
             tanpa barcode tetap diimpor.
           </p>
           <div class="flex gap-2">
