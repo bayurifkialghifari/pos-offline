@@ -9,7 +9,7 @@ import { rangeLabel } from "@/lib/dateRange"
 import { dayKey, formatDate, formatTime } from "@/lib/datetime"
 import { formatRupiah } from "@/lib/money"
 import { useSalesStore } from "@/stores/sales"
-import { ChevronRight, Download, Receipt } from "lucide-vue-next"
+import { Download, Receipt } from "lucide-vue-next"
 import { storeToRefs } from "pinia"
 import { computed, onMounted, ref } from "vue"
 import { RouterLink } from "vue-router"
@@ -64,14 +64,11 @@ onMounted(() => sales.load())
 
 <template>
   <div>
-    <AppHeader
-      title="Transaksi"
-      :subtitle="`${label}: ${summary.count} transaksi`"
-    >
+    <AppHeader title="Transaksi">
       <template #actions>
         <button
-          class="flex size-9 items-center justify-center rounded-full text-foreground hover:bg-accent"
-          aria-label="Export Excel"
+          class="flex size-11 items-center justify-center rounded-xl text-foreground hover:bg-accent"
+          aria-label="Ekspor transaksi"
           @click="exportOpen = true"
         >
           <Download class="size-5" />
@@ -79,82 +76,98 @@ onMounted(() => sales.load())
       </template>
     </AppHeader>
 
-    <DateRangeFilter
-      :model-value="range"
-      @update:model-value="sales.setRange($event)"
-    />
+    <div class="mx-auto max-w-5xl">
+      <DateRangeFilter
+        :model-value="range"
+        @update:model-value="sales.setRange($event)"
+      />
 
-    <div
-      class="border-b border-border bg-gradient-to-br from-hero to-hero/90 px-5 py-5 text-hero-foreground"
-    >
-      <p class="text-xs opacity-80">Penjualan · {{ label }}</p>
-      <p class="mt-1 text-2xl font-bold">{{ formatRupiah(summary.total) }}</p>
-      <p class="mt-0.5 text-xs opacity-80">{{ summary.count }} transaksi</p>
-    </div>
+      <div class="border-b border-border px-4 py-4 md:px-6">
+        <p class="text-xs font-medium text-muted-foreground">
+          Penjualan · {{ label }}
+        </p>
+        <p class="mt-1 text-2xl font-semibold tracking-tight tabular-nums">
+          {{ formatRupiah(summary.total) }}
+        </p>
+        <p class="mt-1 text-sm text-muted-foreground">
+          {{ summary.count }} transaksi
+        </p>
+      </div>
 
-    <template v-if="visibleSales.length">
-      <section v-for="g in groups" :key="g.key">
-        <div
-          class="flex items-center justify-between bg-muted/40 px-4 py-1.5 text-xs font-medium text-muted-foreground"
-        >
-          <span>{{ g.label }}</span>
-          <span>{{ formatRupiah(g.total) }}</span>
-        </div>
-        <div class="divide-y divide-border">
-          <RouterLink
-            v-for="s in g.rows"
-            :key="s.id"
-            :to="`/transactions/${s.id}`"
-            class="flex items-center gap-3 px-4 py-3 transition active:bg-accent"
+      <template v-if="visibleSales.length">
+        <section v-for="g in groups" :key="g.key">
+          <div
+            class="flex items-center justify-between bg-muted/40 px-4 py-1.5 text-xs font-medium text-muted-foreground"
           >
-            <div
-              class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-foreground"
+            <span>{{ g.label }}</span>
+            <span>{{ formatRupiah(g.total) }}</span>
+          </div>
+          <div class="divide-y divide-border">
+            <RouterLink
+              v-for="s in g.rows"
+              :key="s.id"
+              :to="`/transactions/${s.id}`"
+              class="flex min-h-16 items-center gap-3 px-4 py-3 transition-colors hover:bg-accent"
             >
-              <Receipt class="size-5" />
-            </div>
-            <div class="min-w-0 flex-1">
-              <p class="truncate text-sm font-medium">
-                {{
-                  s.status === "open"
-                    ? (s.open_bill_label ?? "Tanpa label")
-                    : s.number
-                }}
-              </p>
-              <div
-                class="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground"
-              >
-                <span>{{ formatTime(activityTime(s)) }}</span>
-                <span>·</span>
-                <span v-if="s.status === 'open'">Ditahan · {{ s.number }}</span>
-                <span v-else>{{
-                  PAY_LABEL[s.payment_method] ?? s.payment_method
-                }}</span>
+              <span
+                aria-hidden="true"
+                class="size-2 shrink-0 rounded-full"
+                :class="
+                  s.status === 'void'
+                    ? 'bg-destructive'
+                    : s.status === 'open'
+                      ? 'bg-warning'
+                      : 'bg-success'
+                "
+              ></span>
+              <div class="min-w-0 flex-1">
+                <p class="truncate text-sm font-medium">
+                  {{
+                    s.status === "open"
+                      ? (s.open_bill_label ?? "Tanpa label")
+                      : s.number
+                  }}
+                </p>
+                <p class="mt-0.5 truncate text-xs text-muted-foreground">
+                  <span>{{ formatTime(activityTime(s)) }}</span>
+                  <span aria-hidden="true"> · </span>
+                  <span v-if="s.status === 'open'"
+                    >Ditahan · {{ s.number }}</span
+                  >
+                  <span v-else>{{
+                    PAY_LABEL[s.payment_method] ?? s.payment_method
+                  }}</span>
+                </p>
               </div>
-            </div>
-            <div class="text-right">
-              <p class="text-sm font-semibold">{{ formatRupiah(s.total) }}</p>
-              <Badge v-if="s.status === 'open'" variant="warning" class="mt-0.5"
-                >Open Bill</Badge
-              >
-              <Badge
-                v-if="s.status === 'void'"
-                variant="secondary"
-                class="mt-0.5"
-                >Batal</Badge
-              >
-            </div>
-            <ChevronRight class="size-4 text-muted-foreground" />
-          </RouterLink>
-        </div>
-      </section>
-    </template>
+              <div class="shrink-0 text-right">
+                <p class="text-sm font-semibold tabular-nums">
+                  {{ formatRupiah(s.total) }}
+                </p>
+                <Badge
+                  v-if="s.status === 'open'"
+                  variant="warning"
+                  class="mt-0.5"
+                  >Open Bill</Badge
+                >
+                <Badge
+                  v-if="s.status === 'void'"
+                  variant="secondary"
+                  class="mt-0.5"
+                  >Batal</Badge
+                >
+              </div>
+            </RouterLink>
+          </div>
+        </section>
+      </template>
 
-    <EmptyState
-      v-else
-      :icon="Receipt"
-      title="Tidak ada transaksi"
-      :description="`Tidak ada transaksi pada rentang ${label.toLowerCase()}. Coba ubah filter tanggal.`"
-    />
+      <EmptyState
+        v-else
+        :icon="Receipt"
+        title="Tidak ada transaksi"
+        :description="`Tidak ada transaksi pada rentang ${label.toLowerCase()}. Coba ubah filter tanggal.`"
+      />
+    </div>
 
     <ExportDialog
       v-model:open="exportOpen"

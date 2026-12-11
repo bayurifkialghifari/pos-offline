@@ -83,7 +83,7 @@ async function printReceipt() {
 
 <template>
   <div>
-    <AppHeader title="Detail Transaksi" :subtitle="sale?.number" back />
+    <AppHeader title="Detail Transaksi" back />
 
     <div v-if="loading" class="p-8 text-center text-sm text-muted-foreground">
       Memuat…
@@ -205,20 +205,19 @@ async function printReceipt() {
         {{ actionError }}
       </p>
       <Button
-        v-if="sale.status === 'completed'"
-        variant="destructive"
-        class="min-h-11 w-full"
-        @click="voidOpen = true"
-        >Batalkan transaksi</Button
-      >
-      <Button
         v-if="sale.status !== 'open'"
-        variant="outline"
         class="w-full gap-2"
         @click="printReceipt"
       >
-        <Printer class="size-4" /> Cetak Ulang Struk
+        <Printer class="size-4" /> Cetak ulang struk
       </Button>
+      <Button
+        v-if="sale.status === 'completed'"
+        variant="outline"
+        class="min-h-11 w-full border-destructive/40 text-destructive hover:bg-destructive/10"
+        @click="voidOpen = true"
+        >Batalkan transaksi</Button
+      >
     </div>
     <BottomSheet v-model:open="voidOpen" title="Batalkan transaksi?">
       <div class="space-y-4 p-5">

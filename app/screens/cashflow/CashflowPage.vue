@@ -9,15 +9,7 @@ import { rangeLabel } from "@/lib/dateRange"
 import { dayKey, formatDate, formatTime } from "@/lib/datetime"
 import { formatRupiah } from "@/lib/money"
 import { useCashflowStore } from "@/stores/cashflow"
-import {
-  ArrowDownLeft,
-  ArrowUpRight,
-  Download,
-  Lock,
-  Plus,
-  Tag,
-  Wallet,
-} from "lucide-vue-next"
+import { Download, Lock, Plus, Tag, Wallet } from "lucide-vue-next"
 import { storeToRefs } from "pinia"
 import { computed, onMounted, ref } from "vue"
 import { RouterLink, useRouter } from "vue-router"
@@ -58,11 +50,11 @@ function openEntry(e: CashflowEntry) {
 
 <template>
   <div>
-    <AppHeader title="Cashflow" :subtitle="label">
+    <AppHeader title="Arus kas">
       <template #actions>
         <button
-          class="flex size-9 items-center justify-center rounded-full text-foreground hover:bg-accent"
-          aria-label="Export Excel"
+          class="flex size-11 items-center justify-center rounded-xl text-foreground hover:bg-accent"
+          aria-label="Ekspor arus kas"
           @click="exportOpen = true"
         >
           <Download class="size-5" />
@@ -81,143 +73,143 @@ function openEntry(e: CashflowEntry) {
       </template>
     </AppHeader>
 
-    <DateRangeFilter
-      :model-value="range"
-      @update:model-value="cashflow.setRange($event)"
-    />
+    <div class="mx-auto max-w-5xl">
+      <DateRangeFilter
+        :model-value="range"
+        @update:model-value="cashflow.setRange($event)"
+      />
 
-    <div
-      class="border-b border-border bg-gradient-to-br from-hero to-hero/90 px-5 py-5 text-hero-foreground"
-    >
-      <p class="text-xs opacity-80">Saldo · {{ label }}</p>
-      <p class="mt-1 text-2xl font-bold">{{ formatRupiah(summary.net) }}</p>
-      <div class="mt-3 grid grid-cols-2 gap-3">
-        <div class="rounded-xl bg-white/12 p-3 backdrop-blur">
-          <div class="flex items-center gap-1 text-xs opacity-90">
-            <ArrowDownLeft class="size-3.5" /> Pemasukan
+      <div class="border-b border-border px-4 py-4 md:px-6">
+        <p class="text-xs font-medium text-muted-foreground">
+          Saldo · {{ label }}
+        </p>
+        <p class="mt-1 text-2xl font-semibold tracking-tight tabular-nums">
+          {{ formatRupiah(summary.net) }}
+        </p>
+        <dl class="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm">
+          <div class="flex items-baseline gap-2">
+            <dt class="text-muted-foreground">Masuk</dt>
+            <dd class="font-semibold tabular-nums text-success">
+              {{ formatRupiah(summary.income) }}
+            </dd>
           </div>
-          <p class="mt-0.5 text-sm font-bold">
-            {{ formatRupiah(summary.income) }}
-          </p>
-        </div>
-        <div class="rounded-xl bg-white/12 p-3 backdrop-blur">
-          <div class="flex items-center gap-1 text-xs opacity-90">
-            <ArrowUpRight class="size-3.5" /> Pengeluaran
+          <div class="flex items-baseline gap-2">
+            <dt class="text-muted-foreground">Keluar</dt>
+            <dd class="font-semibold tabular-nums text-destructive">
+              {{ formatRupiah(summary.expense) }}
+            </dd>
           </div>
-          <p class="mt-0.5 text-sm font-bold">
-            {{ formatRupiah(summary.expense) }}
-          </p>
-        </div>
+        </dl>
       </div>
-    </div>
 
-    <section v-if="byCategory.length" class="border-b border-border p-4">
-      <p
-        class="mb-2 px-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground"
-      >
-        Per Kategori · {{ label }}
-      </p>
-      <div class="space-y-1.5">
-        <div
-          v-for="row in byCategory"
-          :key="row.category?.id ?? 'none'"
-          class="flex items-center gap-2 text-sm"
-        >
-          <span
-            class="size-2 shrink-0 rounded-full"
-            :class="
-              row.category?.type === 'income' ? 'bg-success' : 'bg-destructive'
-            "
-          />
-          <span class="flex-1 truncate">{{
-            row.category?.name ?? "Tanpa kategori"
-          }}</span>
-          <span
-            class="font-medium"
-            :class="
-              row.category?.type === 'income'
-                ? 'text-success'
-                : 'text-destructive'
-            "
+      <section v-if="byCategory.length" class="border-b border-border p-4">
+        <p class="mb-2 px-1 text-sm font-medium text-muted-foreground">
+          Per kategori · {{ label }}
+        </p>
+        <div class="space-y-1.5">
+          <div
+            v-for="row in byCategory"
+            :key="row.category?.id ?? 'none'"
+            class="flex items-center gap-2 text-sm"
           >
-            {{ formatRupiah(row.total) }}
-          </span>
-        </div>
-      </div>
-    </section>
-
-    <template v-if="entries.length">
-      <section v-for="g in groups" :key="g.key">
-        <div
-          class="flex items-center justify-between bg-muted/40 px-4 py-1.5 text-xs font-medium text-muted-foreground"
-        >
-          <span>{{ g.label }}</span>
-          <span :class="g.net >= 0 ? 'text-success' : 'text-destructive'">
-            {{ g.net >= 0 ? "+" : "" }}{{ formatRupiah(g.net) }}
-          </span>
-        </div>
-        <div class="divide-y divide-border">
-          <button
-            v-for="e in g.rows"
-            :key="e.id"
-            type="button"
-            class="flex w-full items-center gap-3 px-4 py-3 text-left transition"
-            :class="
-              e.source === 'manual' ? 'active:bg-accent' : 'cursor-default'
-            "
-            @click="openEntry(e)"
-          >
-            <div
-              class="flex size-10 shrink-0 items-center justify-center rounded-xl"
-              :class="
-                e.direction === 'debit'
-                  ? 'bg-success/10 text-success'
-                  : 'bg-destructive/10 text-destructive'
-              "
-            >
-              <component
-                :is="e.direction === 'debit' ? ArrowDownLeft : ArrowUpRight"
-                class="size-5"
-              />
-            </div>
-            <div class="min-w-0 flex-1">
-              <p class="truncate text-sm font-medium">
-                {{ cashflow.categoryName(e.category_id) }}
-              </p>
-              <div
-                class="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground"
-              >
-                <span>{{ formatTime(e.occurred_at) }}</span>
-                <template v-if="e.note"
-                  ><span>·</span
-                  ><span class="truncate">{{ e.note }}</span></template
-                >
-                <Lock v-if="e.source !== 'manual'" class="size-3" />
-              </div>
-            </div>
             <span
-              class="shrink-0 text-sm font-semibold"
+              class="size-2 shrink-0 rounded-full"
               :class="
-                e.direction === 'debit' ? 'text-success' : 'text-destructive'
+                row.category?.type === 'income'
+                  ? 'bg-success'
+                  : 'bg-destructive'
+              "
+            />
+            <span class="flex-1 truncate">{{
+              row.category?.name ?? "Tanpa kategori"
+            }}</span>
+            <span
+              class="font-medium"
+              :class="
+                row.category?.type === 'income'
+                  ? 'text-success'
+                  : 'text-destructive'
               "
             >
-              {{ e.direction === "debit" ? "+" : "−"
-              }}{{ formatRupiah(e.amount) }}
+              {{ formatRupiah(row.total) }}
             </span>
-          </button>
+          </div>
         </div>
       </section>
-    </template>
 
-    <EmptyState
-      v-else
-      :icon="Wallet"
-      title="Belum ada catatan kas"
-      description="Penjualan otomatis tercatat di sini. Tambah pemasukan/pengeluaran manual dengan tombol +."
-    />
+      <template v-if="entries.length">
+        <section v-for="g in groups" :key="g.key">
+          <div
+            class="flex items-center justify-between bg-muted/40 px-4 py-1.5 text-xs font-medium text-muted-foreground"
+          >
+            <span>{{ g.label }}</span>
+            <span :class="g.net >= 0 ? 'text-success' : 'text-destructive'">
+              {{ g.net >= 0 ? "+" : "" }}{{ formatRupiah(g.net) }}
+            </span>
+          </div>
+          <div class="divide-y divide-border">
+            <component
+              :is="e.source === 'manual' ? 'button' : 'div'"
+              v-for="e in g.rows"
+              :key="e.id"
+              :type="e.source === 'manual' ? 'button' : undefined"
+              class="flex min-h-16 w-full items-center gap-3 px-4 py-3 text-left"
+              :class="
+                e.source === 'manual' ? 'transition-colors hover:bg-accent' : ''
+              "
+              @click="e.source === 'manual' && openEntry(e)"
+            >
+              <span
+                aria-hidden="true"
+                class="size-2 shrink-0 rounded-full"
+                :class="
+                  e.direction === 'debit' ? 'bg-success' : 'bg-destructive'
+                "
+              ></span>
+              <div class="min-w-0 flex-1">
+                <p class="truncate text-sm font-medium">
+                  {{ cashflow.categoryName(e.category_id) }}
+                </p>
+                <div
+                  class="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground"
+                >
+                  <span>{{ formatTime(e.occurred_at) }}</span>
+                  <template v-if="e.note"
+                    ><span aria-hidden="true">·</span
+                    ><span class="truncate">{{ e.note }}</span></template
+                  >
+                  <template v-if="e.source !== 'manual'">
+                    <Lock aria-hidden="true" class="size-3 shrink-0" />
+                    <span class="sr-only">Otomatis dari transaksi</span>
+                  </template>
+                </div>
+              </div>
+              <span
+                class="shrink-0 text-sm font-semibold tabular-nums"
+                :class="
+                  e.direction === 'debit' ? 'text-success' : 'text-destructive'
+                "
+              >
+                {{ e.direction === "debit" ? "+" : "−"
+                }}{{ formatRupiah(e.amount) }}
+              </span>
+            </component>
+          </div>
+        </section>
+      </template>
+
+      <EmptyState
+        v-else
+        :icon="Wallet"
+        title="Belum ada catatan kas"
+        description="Penjualan otomatis tercatat di sini. Tambah pemasukan/pengeluaran manual dengan tombol +."
+      />
+    </div>
 
     <button
-      class="fixed bottom-20 right-5 z-30 md:bottom-6 flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition active:scale-95"
+      type="button"
+      aria-label="Tambah catatan kas"
+      class="fixed bottom-20 right-5 z-30 flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition active:scale-95 md:bottom-6"
       @click="router.push('/cashflow/new')"
     >
       <Plus class="size-6" />
