@@ -2,6 +2,7 @@
 import { Button } from "@/components/atoms/ui/button"
 import { Input } from "@/components/atoms/ui/input"
 import { Label } from "@/components/atoms/ui/label"
+import ConfirmSheet from "@/components/molecules/common/ConfirmSheet.vue"
 import MoneyInput from "@/components/molecules/common/MoneyInput.vue"
 import AppHeader from "@/components/organisms/layout/AppHeader.vue"
 import { cn } from "@/lib/utils"
@@ -24,6 +25,7 @@ const categoryId = ref<string>("")
 const amount = ref(0)
 const note = ref("")
 const saving = ref(false)
+const removeOpen = ref(false)
 
 const cats = computed(() => cashflow.categoriesOfType(type.value))
 const canSave = computed(
@@ -80,8 +82,8 @@ async function save() {
 
 async function remove() {
   if (!id.value) return
-  if (!confirm("Hapus catatan kas ini?")) return
   await cashflow.deleteEntry(id.value)
+  removeOpen.value = false
   router.back()
 }
 </script>
@@ -179,10 +181,19 @@ async function remove() {
         v-if="isEdit"
         variant="ghost"
         class="w-full gap-2 text-destructive"
-        @click="remove"
+        @click="removeOpen = true"
       >
         <Trash2 class="size-4" /> Hapus Catatan
       </Button>
     </div>
+
+    <ConfirmSheet
+      :open="removeOpen"
+      title="Hapus catatan kas?"
+      description="Catatan ini akan dihapus dari arus kas. Tindakan ini tidak bisa dibatalkan."
+      confirm-label="Hapus catatan"
+      @update:open="removeOpen = $event"
+      @confirm="remove"
+    />
   </div>
 </template>

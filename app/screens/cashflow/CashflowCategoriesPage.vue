@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Button } from "@/components/atoms/ui/button"
 import { Input } from "@/components/atoms/ui/input"
+import ConfirmSheet from "@/components/molecules/common/ConfirmSheet.vue"
 import AppHeader from "@/components/organisms/layout/AppHeader.vue"
 import type { CashflowCategory } from "@/db/types"
 import { cn } from "@/lib/utils"
@@ -24,6 +25,12 @@ const newName = ref("")
 const newType = ref<"income" | "expense">("expense")
 const editingId = ref<string | null>(null)
 const editName = ref("")
+const removeTarget = ref<CashflowCategory | null>(null)
+const removeDescription = computed(() =>
+  removeTarget.value
+    ? `"${removeTarget.value.name}" akan dihapus dari daftar. Catatan kas lama tetap tersimpan.`
+    : "",
+)
 
 const income = computed(() =>
   categories.value.filter((c) => c.type === "income"),
@@ -53,11 +60,11 @@ async function saveEdit() {
   editingId.value = null
 }
 
-async function remove(c: CashflowCategory) {
-  if (c.is_system) return
-  if (!confirm(`Hapus kategori "${c.name}"? Catatan lama tetap tersimpan.`))
-    return
-  await cashflow.removeCategory(c.id)
+async function remove() {
+  const target = removeTarget.value
+  if (!target || target.is_system) return
+  await cashflow.removeCategory(target.id)
+  removeTarget.value = null
 }
 </script>
 
@@ -161,7 +168,7 @@ async function remove(c: CashflowCategory) {
                 size="icon"
                 variant="ghost"
                 aria-label="Hapus kategori"
-                @click="remove(c)"
+                @click="removeTarget = c"
               >
                 <Trash2 aria-hidden="true" class="size-4 text-destructive" />
               </Button>
@@ -170,5 +177,14 @@ async function remove(c: CashflowCategory) {
         </div>
       </div>
     </template>
+
+    <ConfirmSheet
+      :open="removeTarget !== null"
+      title="Hapus kategori?"
+      :description="removeDescription"
+      confirm-label="Hapus kategori"
+      @update:open="!$event && (removeTarget = null)"
+      @confirm="remove"
+    />
   </div>
 </template>

@@ -3,6 +3,7 @@ import { Button } from "@/components/atoms/ui/button"
 import { Input } from "@/components/atoms/ui/input"
 import { Label } from "@/components/atoms/ui/label"
 import { Switch } from "@/components/atoms/ui/switch"
+import ConfirmSheet from "@/components/molecules/common/ConfirmSheet.vue"
 import MoneyInput from "@/components/molecules/common/MoneyInput.vue"
 import AppHeader from "@/components/organisms/layout/AppHeader.vue"
 import ScannerSheet from "@/components/organisms/pos/ScannerSheet.vue"
@@ -60,6 +61,7 @@ const id = computed(() => route.params.id as string | undefined)
 const isEdit = computed(() => !!id.value)
 const saving = ref(false)
 const loading = ref(true)
+const removeOpen = ref(false)
 
 const form = reactive<ProductInput>({
   category_id: null,
@@ -231,8 +233,8 @@ async function save() {
 
 async function remove() {
   if (!id.value) return
-  if (!confirm("Hapus produk ini?")) return
   await products.remove(id.value)
+  removeOpen.value = false
   router.push("/products")
 }
 </script>
@@ -241,8 +243,14 @@ async function remove() {
   <div>
     <AppHeader :title="isEdit ? 'Edit Produk' : 'Produk Baru'" back>
       <template #actions>
-        <Button v-if="isEdit" variant="ghost" size="icon" @click="remove">
-          <Trash2 class="size-5 text-destructive" />
+        <Button
+          v-if="isEdit"
+          variant="ghost"
+          size="icon"
+          aria-label="Hapus produk"
+          @click="removeOpen = true"
+        >
+          <Trash2 aria-hidden="true" class="size-5 text-destructive" />
         </Button>
       </template>
     </AppHeader>
@@ -469,5 +477,14 @@ async function remove() {
         }}
       </Button>
     </div>
+
+    <ConfirmSheet
+      :open="removeOpen"
+      title="Hapus produk?"
+      :description="`${form.name.trim() || 'Produk ini'} akan dihapus dari katalog. Riwayat penjualan tetap tersimpan.`"
+      confirm-label="Hapus produk"
+      @update:open="removeOpen = $event"
+      @confirm="remove"
+    />
   </div>
 </template>

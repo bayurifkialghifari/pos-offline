@@ -18,6 +18,7 @@ All notable changes are recorded here. Releases follow Semantic Versioning.
 - Remove em dashes from interface copy and retire the unused MetricCard component.
 - Make receipt reprint the primary action on transaction detail and label category row controls for screen readers.
 - Print the configured store name and Indonesian labels in the printer test receipt.
+- Replace native browser confirmations with an in-app bottom sheet for deleting products, product categories, cashflow categories and cashflow entries.
 
 ## [0.1.4] - 2026-10-28
 

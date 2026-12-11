@@ -1,16 +1,23 @@
 <script setup lang="ts">
 import { Button } from "@/components/atoms/ui/button"
 import { Input } from "@/components/atoms/ui/input"
+import ConfirmSheet from "@/components/molecules/common/ConfirmSheet.vue"
 import EmptyState from "@/components/molecules/common/EmptyState.vue"
 import AppHeader from "@/components/organisms/layout/AppHeader.vue"
 import { useCategoriesStore } from "@/stores/categories"
 import { Check, Pencil, Plus, Tag, Trash2 } from "lucide-vue-next"
-import { onMounted, ref } from "vue"
+import { computed, onMounted, ref } from "vue"
 
 const categories = useCategoriesStore()
 const newName = ref("")
 const editingId = ref<string | null>(null)
 const editName = ref("")
+const removeTarget = ref<{ id: string; name: string } | null>(null)
+const removeDescription = computed(() =>
+  removeTarget.value
+    ? `"${removeTarget.value.name}" akan dihapus. Produk terkait jadi tanpa kategori.`
+    : "",
+)
 
 onMounted(() => categories.load())
 
@@ -33,10 +40,10 @@ async function saveEdit() {
   editingId.value = null
 }
 
-async function remove(id: string) {
-  if (!confirm("Hapus kategori ini? Produk terkait jadi tanpa kategori."))
-    return
-  await categories.remove(id)
+async function remove() {
+  if (!removeTarget.value) return
+  await categories.remove(removeTarget.value.id)
+  removeTarget.value = null
 }
 </script>
 
@@ -93,7 +100,7 @@ async function remove(id: string) {
             size="icon"
             variant="ghost"
             aria-label="Hapus kategori"
-            @click="remove(c.id)"
+            @click="removeTarget = c"
           >
             <Trash2 aria-hidden="true" class="size-4 text-destructive" />
           </Button>
@@ -106,6 +113,15 @@ async function remove(id: string) {
       :icon="Tag"
       title="Belum ada kategori"
       description="Kelompokkan produk agar mudah dicari."
+    />
+
+    <ConfirmSheet
+      :open="removeTarget !== null"
+      title="Hapus kategori?"
+      :description="removeDescription"
+      confirm-label="Hapus kategori"
+      @update:open="!$event && (removeTarget = null)"
+      @confirm="remove"
     />
   </div>
 </template>
