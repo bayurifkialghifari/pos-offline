@@ -13,15 +13,18 @@ const props = withDefaults(
     readonly bills: readonly Sale[]
     readonly deviceId: string
     readonly cartHasLines: boolean
+    readonly cartIsOpenBill?: boolean
     readonly busyBillId?: string | null
   }>(),
   {
+    cartIsOpenBill: false,
     busyBillId: null,
   },
 )
 
 const emit = defineEmits<{
   "update:open": [value: boolean]
+  hold: []
   resume: [bill: Sale]
   discard: [bill: Sale]
 }>()
@@ -48,13 +51,30 @@ function discard(bill: Sale) {
     @update:open="emit('update:open', $event)"
   >
     <div class="space-y-4 p-5">
-      <p
+      <div
         v-if="cartHasLines"
-        class="rounded-xl border border-warning/30 bg-warning/10 p-3 text-xs leading-relaxed text-warning"
+        class="space-y-3 rounded-2xl border border-warning/30 bg-warning/10 p-4"
       >
-        Kosongkan atau tahan keranjang aktif terlebih dahulu sebelum melanjutkan
-        Open Bill lain.
-      </p>
+        <div class="space-y-1">
+          <p class="text-sm font-semibold">
+            {{
+              cartIsOpenBill
+                ? "Perubahan Open Bill belum disimpan"
+                : "Keranjang aktif belum disimpan"
+            }}
+          </p>
+          <p class="text-xs leading-relaxed text-muted-foreground">
+            {{
+              cartIsOpenBill
+                ? "Simpan perubahan dulu sebelum melanjutkan Open Bill lain."
+                : "Tahan pesanan ini sebagai Open Bill agar bisa dilanjutkan nanti. Kosongkan atau tahan dulu sebelum melanjutkan Open Bill lain."
+            }}
+          </p>
+        </div>
+        <Button variant="outline" class="w-full" @click="emit('hold')">
+          {{ cartIsOpenBill ? "Simpan Perubahan" : "Tahan Pesanan" }}
+        </Button>
+      </div>
 
       <div
         v-if="bills.length"
@@ -118,7 +138,11 @@ function discard(bill: Sale) {
         </div>
         <p class="text-sm font-semibold">Belum ada Open Bill</p>
         <p class="max-w-64 text-xs leading-relaxed text-muted-foreground">
-          Tahan pesanan dari keranjang untuk melanjutkannya nanti.
+          {{
+            cartHasLines
+              ? "Setelah ditahan, pesanan aktif akan muncul di sini."
+              : "Tahan pesanan dari keranjang untuk melanjutkannya nanti."
+          }}
         </p>
       </div>
     </div>

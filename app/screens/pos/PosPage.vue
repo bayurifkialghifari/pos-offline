@@ -67,6 +67,7 @@ const success = ref(false)
 const scannerReady = ref(false)
 const lastResult = ref<CheckoutResult | null>(null)
 const holdLabel = ref("")
+const holdReturnsToList = ref(false)
 const selectedDiscardBill = ref<Sale | null>(null)
 const openBillBusyId = ref<string | null>(null)
 const operationError = ref<string | null>(null)
@@ -110,9 +111,26 @@ async function refreshPosState() {
 }
 
 function openHoldForm() {
+  holdReturnsToList.value = false
   operationError.value = null
   holdLabel.value = cart.activeOpenBillLabel ?? ""
   showHoldForm.value = true
+}
+
+function openHoldFormFromList() {
+  holdReturnsToList.value = true
+  operationError.value = null
+  holdLabel.value = cart.activeOpenBillLabel ?? ""
+  showOpenBills.value = false
+  showHoldForm.value = true
+}
+
+function closeHoldForm() {
+  showHoldForm.value = false
+  if (holdReturnsToList.value) {
+    holdReturnsToList.value = false
+    showOpenBills.value = true
+  }
 }
 
 async function submitHold() {
@@ -139,11 +157,14 @@ async function submitHold() {
         label,
       })
     }
+    const showListAfterHold = holdReturnsToList.value
+    holdReturnsToList.value = false
     cart.clear()
     await cart.flushDraft()
     showHoldForm.value = false
     showCart.value = false
     await refreshPosState()
+    if (showListAfterHold) showOpenBills.value = true
   } catch (error) {
     if (error instanceof CheckoutError) {
       operationError.value = error.message
@@ -548,16 +569,19 @@ function newTransaction() {
       :bills="openBills"
       :device-id="settings.deviceId"
       :cart-has-lines="!cart.isEmpty"
+      :cart-is-open-bill="!!cart.activeOpenBillId"
       :busy-bill-id="openBillBusyId"
+      @hold="openHoldFormFromList"
       @resume="resumeOpenBill"
       @discard="requestDiscardOpenBill"
     />
 
     <BottomSheet
-      v-model:open="showHoldForm"
+      :open="showHoldForm"
       :title="
         cart.activeOpenBillId ? 'Simpan Perubahan Open Bill' : 'Tahan Pesanan'
       "
+      @update:open="!$event && closeHoldForm()"
     >
       <form class="space-y-5 p-5" @submit.prevent="submitHold">
         <div class="space-y-2">
@@ -577,7 +601,7 @@ function newTransaction() {
             type="button"
             variant="outline"
             :disabled="holding"
-            @click="showHoldForm = false"
+            @click="closeHoldForm"
           >
             Batal
           </Button>

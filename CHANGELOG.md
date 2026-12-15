@@ -4,6 +4,10 @@ All notable changes are recorded here. Releases follow Semantic Versioning.
 
 ## [Unreleased]
 
+### Fixed
+
+- Add a Tahan Pesanan action to the Open Bills sheet so an unsaved active cart can be held without clearing it, then show the refreshed bill list after saving.
+
 ## [0.1.5] - 2026-12-11
 
 ### Changed
